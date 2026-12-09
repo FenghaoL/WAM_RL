@@ -25,7 +25,7 @@ set -eo pipefail
 #DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_v2_p1_full_balanced_video_vidext.yaml"    # :12102
 #DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_v2_p1_full_balanced_video_segdemo.yaml"   # :12103
 #DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_v2_p1_full_balanced_video_demo2to1.yaml"  # :12104
-DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_v2_p1_action_dit_only.yaml"        # :12105 action DiT only
+#DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_v2_p1_action_dit_only.yaml"        # :12105 action DiT only
 
 # Cylinder offline RL comparisons (all use collector SFT 006572 as the base).
 # These use OfflineRLPolicy: one 8-command chunk, chunk index 0, per-request planner.
@@ -47,7 +47,7 @@ DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_v2_p1_a
 
 # Native FastWAM cylinder weights (available after the corresponding queued training):
 #DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_fastwam_franka_demo_sft.yaml"     # GPU0 :12140
-#DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_fastwam_franka_action_only.yaml"  # GPU1 :12141
+DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_fastwam_franka_action_only.yaml"  # GPU1 :12141
 #DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_fastwam_franka_full_vidext.yaml"  # GPU2 :12142
 #DEPLOY_CONFIG="scripts/so101_pipeline/online_deploy/deployments/cylinder_fastwam_robocoin_demo_sft.yaml"    # GPU3 :12143
 # Optional argument or environment override avoids repeatedly editing this file.
@@ -61,7 +61,6 @@ export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
 source /home/fenghao/miniconda3/etc/profile.d/conda.sh
 conda activate ahawam
 set -u
-source /home/fenghao/use-nvidia-580159.sh
 
 # Read the serving block out of the chosen YAML.
 eval "$(python - "$DEPLOY_CONFIG" <<'PY'

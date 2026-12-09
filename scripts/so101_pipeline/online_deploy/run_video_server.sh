@@ -18,7 +18,6 @@ export PYTHONPATH="$REPO_ROOT${PYTHONPATH:+:$PYTHONPATH}"
 source /home/fenghao/miniconda3/etc/profile.d/conda.sh
 conda activate ahawam
 set -u
-source /home/fenghao/use-nvidia-580159.sh
 
 python scripts/so101_pipeline/online_deploy/deployment_preflight.py "$DEPLOY_CONFIG"
 

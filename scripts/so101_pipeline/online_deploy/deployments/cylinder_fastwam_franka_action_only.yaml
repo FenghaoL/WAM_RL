@@ -156,11 +156,11 @@ hydra_patch:
           - 240
           - 320
 serving:
-  gpu_id: 1
+  gpu_id: 2
   port: 12141
   host: 127.0.0.1
   action_dim: 6
-  max_return_actions: 8
+  max_return_actions: 48
   policy_module: deploy.server.ahawam_policy
   policy_class: FastWAMPolicy
   instruction: Pick up the cylinder and insert it into the matching hole.

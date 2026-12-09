@@ -16,6 +16,12 @@
 服务核心实现在 `deploy/server/ahawam_policy.py` 和
 `deploy/server/wam_policy_server.py`，一般不需要修改。
 
+四项 `cylinder_fastwam_*.yaml` 使用原生 FastWAM，端口 12140–12143，
+`action_horizon=48` 且 `serving.max_return_actions=48`，回复完整 `(48, 6)`。
+客户端执行多少步再重规划需要单独设置；原 AHA-WAM / 离线 RL 服务仍回复 8 动作。
+如遇 “expected (48, 6), got (8, 6)”，检查是否连接正确的 FastWAM 端口，
+以及服务是否仍以旧的 `--max-return-actions 8` 运行；修改 YAML 后须重启服务生效。
+
 离线 RL 三项对比使用新增的 `deploy/server/offline_rl_policy.py`。它复用相机、坐标与 TCP 协议，负责加载外部 actor 或 Action DiT LoRA，按训练的单 8 动作条件推理；不支持异步/未来视频服务。详细说明见 [离线 RL 部署](../../../docs/offline_rl/16_ONLINE_DEPLOYMENT_ZH.md)。
 
 ## 离线 RL 三项对比
@@ -58,6 +64,9 @@ checkpoint 的模型形状必须与 `hydra_patch` 一致。当前是 SO101 6D、
 chunk 8、历史 6 帧、三槽相机布局。
 
 ## 2. 启动服务
+
+启动脚本直接使用系统 NVIDIA 驱动，不再加载旧版 `580.159.03` 的临时兼容库。
+2026-11-15 已验证系统驱动为 `580.178.04`，`nvidia-smi` 和 PyTorch CUDA 正常。
 
 正常控制机械臂：
 

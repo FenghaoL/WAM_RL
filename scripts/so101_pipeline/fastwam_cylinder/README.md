@@ -8,4 +8,4 @@
 再从 Franka SFT 分别启动 action-only / full-video correction 两个独立分叉。
 
 Native FastWAM：无 history、无 offset/OVCR，49 原始帧 → 13 视频帧＋48 动作，
-执行时取前 8 动作。所有阶段仅初始化权重，每阶段只保留最新一份权重，无 optimizer state。
+服务返回完整 `(48, 6)` 动作块，客户端的执行长度与重规划频率单独设置；此前仅返回前 8 个动作的服务配置已于 2026-11-15 修正。所有阶段仅初始化权重，每阶段只保留最新一份权重，无 optimizer state。

@@ -156,7 +156,7 @@ bash scripts/so101_pipeline/fastwam_cylinder/launch_suite.sh \
 
 使用自定义 `global_step` 作为横轴，允许训练和验证在同一 optimizer step 分别记录，避免重复使用 W&B 内部 step 时丢弃验证数据。原始 `model/config.yaml` 仍保留当前进程启动时 W&B=false 的事实；运行配置目录中的 YAML 已改为未来重新启动时启用，桥接 run 的 config 额外注明当前观测方式。
 
-四项训练完成后对应部署配置已提前生成，当前尚需等待目标权重产生：
+四项训练均已完成，对应最终权重已存在，部署配置如下：
 
 | 部署 YAML（均在 `online_deploy/deployments/`） | GPU | 端口 |
 |---|---:|---:|
@@ -165,7 +165,9 @@ bash scripts/so101_pipeline/fastwam_cylinder/launch_suite.sh \
 | `cylinder_fastwam_franka_full_vidext.yaml` | 2 | 12142 |
 | `cylinder_fastwam_robocoin_demo_sft.yaml` | 3 | 12143 |
 
-复用 `bash scripts/so101_pipeline/online_deploy/run_action_server.sh <YAML路径>`；注释区也列出四项。配置使用 `FastWAMPolicy`、48 动作 horizon、只返回前 8 动作、10 步去噪，训练用 SO101 stats；不加载任何 optimizer。当前没有启动机器人控制或额外部署服务。
+复用 `bash scripts/so101_pipeline/online_deploy/run_action_server.sh <YAML路径>`；注释区也列出四项。配置使用 `FastWAMPolicy`、48 动作 horizon、返回完整 `(48, 6)` 动作块、10 步去噪，训练用 SO101 stats；不加载任何 optimizer。客户端的执行长度与重规划频率单独设置，返回 48 不要求一次执行完全部 48 步。
+
+2026-11-15 修正：最初部署设置 `serving.max_return_actions=8`，使服务器在 FastWAM 已生成 48 个动作后截断回复，导致要求 `(48, 6)` 的本地评估脚本报错。四份 YAML 和生成器已统一改为 48；已启动的服务仍保留旧命令行参数，需要在结束当前 rollout 后重启。原 AHA-WAM / 离线 RL 的 8 动作接口不改，不能通过增大返回上限让这些模型生成 FastWAM 的 48 动作块。端口 12100 对应原 AHA SFT；四项 FastWAM 使用 12140–12143。
 
 ## 8. 本轮已发现并显式处理的问题
 

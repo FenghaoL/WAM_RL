@@ -22,7 +22,7 @@ def main():
             hydra_patch=dict(model=model,data=dict(train=dict(shape_meta=OmegaConf.to_container(data.shape_meta),
                 num_frames=49,action_video_freq_ratio=4,video_size=[384,320],
                 processor=OmegaConf.to_container(data.processor,resolve=True)))),
-            serving=dict(gpu_id=i,port=12140+i,host="127.0.0.1",action_dim=6,max_return_actions=8,
+            serving=dict(gpu_id=i,port=12140+i,host="127.0.0.1",action_dim=6,max_return_actions=48,
                 policy_module="deploy.server.ahawam_policy",policy_class="FastWAMPolicy",
                 instruction="Pick up the cylinder and insert it into the matching hole."),
             device="cuda",mixed_precision="bf16",action_horizon=48,num_inference_steps=10,sigma_shift=5.,

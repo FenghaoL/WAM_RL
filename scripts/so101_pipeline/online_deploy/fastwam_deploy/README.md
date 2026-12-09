@@ -68,7 +68,6 @@ bash scripts/so101_pipeline/fastwam_deploy/run_native_robotwin_server.sh
 ```bash
 source /home/fenghao/miniconda3/etc/profile.d/conda.sh
 conda activate ahawam
-source /home/fenghao/use-nvidia-580159.sh
 CUDA_VISIBLE_DEVICES=0 python \
   scripts/so101_pipeline/fastwam_deploy/smoke_test_policy.py
 ```
